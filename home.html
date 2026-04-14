@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NatureShots — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --forest: #1a2e1a;
+      --moss: #3d5c3a;
+      --sage: #7a9e76;
+      --cream: #f5f0e8;
+      --gold: #c8a84b;
+      --warm-white: #faf8f3;
+      --dark: #0f1a0f;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--warm-white); color: var(--dark); }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--forest);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem;
+      color: var(--gold); letter-spacing: 0.05em; padding: 1rem 0; text-decoration: none;
+    }
+    nav ul { list-style: none; display: flex; gap: 0.5rem; }
+    nav ul li a {
+      display: block; padding: 1rem 1.5rem; text-decoration: none;
+      color: var(--cream); font-weight: 500; font-size: 0.95rem;
+      letter-spacing: 0.08em; text-transform: uppercase; position: relative; transition: color 0.3s;
+    }
+    nav ul li a::after {
+      content: ''; position: absolute; bottom: 0.5rem; left: 1.5rem; right: 1.5rem;
+      height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s ease;
+    }
+    nav ul li a:hover, nav ul li a.active { color: var(--gold); }
+    nav ul li a:hover::after, nav ul li a.active::after { transform: scaleX(1); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 0.5rem; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); transition: all 0.3s; }
+
+    .banner {
+      min-height: calc(100vh - 64px);
+      background: linear-gradient(135deg, rgba(15,26,15,0.75) 0%, rgba(61,92,58,0.5) 100%),
+        url('waterfall.jpg') center/cover no-repeat;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 3rem 2rem; position: relative; overflow: hidden;
+    }
+    .banner::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(15,26,15,0.6) 100%);
+    }
+    .banner-content { position: relative; z-index: 1; animation: fadeUp 1s ease both; }
+    .banner-eyebrow { font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .banner h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 7vw, 5.5rem);
+      font-weight: 900; color: var(--cream); line-height: 1.1; margin-bottom: 1.5rem;
+    }
+    .banner h1 em { font-style: italic; color: var(--gold); }
+    .banner p {
+      font-size: clamp(1rem, 2.5vw, 1.3rem); color: rgba(245,240,232,0.85);
+      max-width: 560px; line-height: 1.7; margin: 0 auto 2.5rem;
+    }
+    .btn-gallery {
+      display: inline-block; padding: 0.9rem 2.5rem; background: var(--gold); color: var(--dark);
+      font-weight: 700; font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.3s, transform 0.2s;
+    }
+    .btn-gallery:hover { background: var(--cream); transform: translateY(-2px); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      nav ul {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--forest); flex-direction: column; gap: 0; border-top: 1px solid var(--moss);
+      }
+      nav ul.open { display: flex; }
+      nav ul li a { padding: 1rem 2rem; border-bottom: 1px solid var(--moss); }
+      nav ul li a::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="home.html">🌿 NatureShots</a>
+  <ul id="navMenu">
+    <li><a href="home.html" class="active">Home</a></li>
+    <li><a href="galleries.html">Galleries</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('navMenu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="banner">
+  <div class="banner-content">
+    <p class="banner-eyebrow">✦ &nbsp; Selamat Datang &nbsp; ✦</p>
+    <h1>Jelajahi<br/>Keindahan <em>Alam</em></h1>
+    <p>Temukan koleksi foto alam terbaik kami — dari bunga yang mekar, satwa liar yang megah, hingga air terjun yang memukau.</p>
+    <a class="btn-gallery" href="galleries.html">Masuk ke Gallery →</a>
+  </div>
+</div>
+
+</body>
+</html>

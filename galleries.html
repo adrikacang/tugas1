@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NatureShots — Galleries</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --forest: #1a2e1a;
+      --moss: #3d5c3a;
+      --sage: #7a9e76;
+      --cream: #f5f0e8;
+      --gold: #c8a84b;
+      --warm-white: #faf8f3;
+      --dark: #0f1a0f;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--warm-white); color: var(--dark); }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--forest);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem;
+      color: var(--gold); letter-spacing: 0.05em; padding: 1rem 0; text-decoration: none;
+    }
+    nav ul { list-style: none; display: flex; gap: 0.5rem; }
+    nav ul li a {
+      display: block; padding: 1rem 1.5rem; text-decoration: none;
+      color: var(--cream); font-weight: 500; font-size: 0.95rem;
+      letter-spacing: 0.08em; text-transform: uppercase; position: relative; transition: color 0.3s;
+    }
+    nav ul li a::after {
+      content: ''; position: absolute; bottom: 0.5rem; left: 1.5rem; right: 1.5rem;
+      height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s ease;
+    }
+    nav ul li a:hover, nav ul li a.active { color: var(--gold); }
+    nav ul li a:hover::after, nav ul li a.active::after { transform: scaleX(1); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 0.5rem; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); }
+
+    /* ── GALLERY HEADER ── */
+    .gallery-header {
+      background: var(--forest);
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+    }
+    .gallery-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--cream); margin-bottom: 0.5rem;
+    }
+    .gallery-header p { color: var(--sage); font-size: 1rem; letter-spacing: 0.05em; }
+    .gallery-divider { width: 60px; height: 3px; background: var(--gold); margin: 1rem auto 0; }
+
+    /* ── TABLE ── */
+    .gallery-section { padding: 3rem 2rem 5rem; max-width: 1100px; margin: 0 auto; }
+
+    table.gallery-table {
+      width: 100%; border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 40px rgba(15,26,15,0.1);
+    }
+    table.gallery-table thead { background: var(--forest); color: var(--gold); }
+    table.gallery-table thead th {
+      padding: 1.2rem 1.5rem; font-family: 'Playfair Display', serif;
+      font-size: 1rem; letter-spacing: 0.1em; text-align: left; font-weight: 700;
+    }
+    table.gallery-table thead th:first-child { width: 60px; text-align: center; }
+
+    table.gallery-table tbody tr {
+      border-bottom: 1px solid rgba(122,158,118,0.2); transition: background 0.2s;
+    }
+    table.gallery-table tbody tr:last-child { border-bottom: none; }
+    table.gallery-table tbody tr:hover { background: rgba(200,168,75,0.05); }
+
+    table.gallery-table td { padding: 1.5rem; vertical-align: middle; }
+    table.gallery-table td:first-child {
+      text-align: center; font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--gold); font-weight: 700;
+    }
+
+    .gallery-table .thumb { width: 220px; min-width: 180px; }
+    .thumb-wrap { overflow: hidden; }
+    .gallery-table .thumb img {
+      width: 100%; height: 140px; object-fit: cover; display: block;
+      transition: transform 0.4s ease;
+    }
+    .gallery-table tr:hover .thumb img { transform: scale(1.05); }
+
+    .photo-title {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem;
+      font-weight: 700; color: var(--forest); margin-bottom: 0.5rem;
+    }
+    .photo-category {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--sage); background: rgba(122,158,118,0.12);
+      padding: 0.2rem 0.7rem; border-radius: 2px; margin-bottom: 0.8rem;
+    }
+    .photo-desc { font-size: 0.92rem; color: #555; line-height: 1.7; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      nav ul {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--forest); flex-direction: column; gap: 0; border-top: 1px solid var(--moss);
+      }
+      nav ul.open { display: flex; }
+      nav ul li a { padding: 1rem 2rem; border-bottom: 1px solid var(--moss); }
+      nav ul li a::after { display: none; }
+
+      table.gallery-table, thead, tbody, th, td, tr { display: block; }
+      table.gallery-table thead { display: none; }
+      table.gallery-table tbody tr { margin-bottom: 1.5rem; border: 1px solid rgba(122,158,118,0.3); }
+      table.gallery-table td { padding: 1rem 1.2rem; }
+      table.gallery-table td:first-child { text-align: left; padding-bottom: 0; font-size: 1rem; color: var(--sage); }
+      .gallery-table .thumb { width: 100%; }
+      .gallery-table .thumb img { width: 100%; height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="home.html">🌿 NatureShots</a>
+  <ul id="navMenu">
+    <li><a href="home.html">Home</a></li>
+    <li><a href="galleries.html" class="active">Galleries</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('navMenu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="gallery-header">
+  <h2>Photo Gallery</h2>
+  <p>Koleksi foto keindahan alam pilihan</p>
+  <div class="gallery-divider"></div>
+</div>
+
+<div class="gallery-section">
+  <table class="gallery-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Foto</th>
+        <th>Deskripsi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01</td>
+        <td class="thumb">
+          <div class="thumb-wrap">
+            <img src="images/flowers.jpg" alt="Bunga Matahari"/>
+          </div>
+        </td>
+        <td>
+          <div class="photo-title">Bunga Matahari di Senja</div>
+          <span class="photo-category">Flora · Makro</span>
+          <p class="photo-desc">
+            Bunga matahari (<em>Helianthus annuus</em>) yang mekar sempurna dengan kelopak kuning cerah dan cakram tengah berwarna coklat gelap. Foto diambil dengan latar langit biru cerah dan dedaunan hijau yang mempertegas keindahannya. Cahaya matahari sore memberikan kilau hangat yang dramatis pada setiap kelopaknya.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td>02</td>
+        <td class="thumb">
+          <div class="thumb-wrap">
+            <img src="images/jaguar.jpg" alt="Macan Tutul"/>
+          </div>
+        </td>
+        <td>
+          <div class="photo-title">Macan Tutul yang Perkasa</div>
+          <span class="photo-category">Fauna · Satwa Liar</span>
+          <p class="photo-desc">
+            Seekor macan tutul (<em>Panthera pardus</em>) dewasa sedang beristirahat dengan tatapan mata yang tajam dan penuh wibawa. Corak bulu berbintik hitam di atas dasar kuning keemasan menjadi ciri khasnya yang memukau. Foto ini menangkap sisi elegan dan kekuatan sang predator puncak dalam pose yang tenang namun mengagumkan.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td>03</td>
+        <td class="thumb">
+          <div class="thumb-wrap">
+            <img src="images/waterfall.jpg" alt="Air Terjun"/>
+          </div>
+        </td>
+        <td>
+          <div class="photo-title">Air Terjun Seljalandsfoss</div>
+          <span class="photo-category">Lanskap · Alam</span>
+          <p class="photo-desc">
+            Pemandangan air terjun megah yang mengalir deras dari tebing hijau nan terjal di Islandia. Paduan warna dramatis langit senja — ungu, merah muda, dan biru — menciptakan suasana yang tak terlupakan. Hamparan padang rumput hijau luas dan aliran sungai berkelok di bawahnya semakin mempertegas keindahan alam yang luar biasa ini.
+          </p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
